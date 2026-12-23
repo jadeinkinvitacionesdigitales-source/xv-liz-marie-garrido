@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<!-- Vista previa para WhatsApp y otras apps (debe ir al inicio del head) -->
+<title>Liz Marie · Mis XV</title>
+<meta name="description" content="Mis XV años · Sábado 30 de enero de 2027, 8:00 p. m. · Hotel Plaza Paitilla Inn">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liz Marie · Mis XV">
+<meta property="og:title" content="Liz Marie · Mis XV">
+<meta property="og:description" content="Mis XV años · Sábado 30 de enero de 2027, 8:00 p. m. · Hotel Plaza Paitilla Inn">
+<meta property="og:url" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-liz-marie-garrido/">
+<meta property="og:image" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-liz-marie-garrido/img/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-liz-marie-garrido/img/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mis XV años de Liz Marie, bosque pastel con mariposas, sábado 30 de enero de 2027">
+<meta property="og:locale" content="es_PA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liz Marie · Mis XV">
+<meta name="twitter:description" content="Sábado 30 de enero de 2027, 8:00 p. m. · Hotel Plaza Paitilla Inn">
+<meta name="twitter:image" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-liz-marie-garrido/img/vista-previa.jpg">
+<link rel="canonical" href="https://jadeinkinvitacionesdigitales-source.github.io/xv-liz-marie-garrido/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#d9f3f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=10">
+</head>
+<body class="cerrado">
+
+<div class="fondo" aria-hidden="true"><i class="capa flores activa"></i><i class="capa niebla"></i><i class="capa mariposas"></i></div>
+<canvas id="magia" aria-hidden="true"></canvas>
+
+<!-- Portada: video del sobre que se abre; al terminar entra la invitación -->
+<div id="sobre" role="dialog" aria-label="Abrir invitación">
+  <div class="intro-marco">
+    <video id="intro" src="media/portada.mp4?v=2" poster="img/portada-video.jpg" muted playsinline preload="auto"></video>
+    <div class="intro-nombre" id="intro-nombre">
+      <p class="caps">Mis XV años</p>
+      <p class="nombre">Liz Marie</p>
+      <p class="apellidos">Garrido Moreno</p>
+      <div class="divisor"><span></span></div>
+      <p class="caps">30 · 01 · 2027</p>
+    </div>
+    <button class="boton" id="abrir" type="button">Toca para abrir</button>
+    <button id="saltar" type="button" hidden>Saltar</button>
+  </div>
+</div>
+
+<main class="pagina">
+
+  <header class="hero">
+    <img class="hero-foto" src="fotos/principal.jpg" alt="Liz Marie con su vestido turquesa en un jardín florido" width="1000" height="1500">
+    <img class="vuela v1" src="img/mariposa-2.webp" alt="">
+    <img class="vuela v2" src="img/mariposa-1.webp" alt="">
+    <div class="hero-texto">
+      <p class="caps">Mis XV Años</p>
+      <h1>Liz Marie</h1>
+      <p class="apellidos">Garrido Moreno</p>
+      <div class="divisor"><span></span></div>
+      <p class="frase">“Como una mariposa, hoy abro mis alas y comienzo un nuevo vuelo.”</p>
+    </div>
+  </header>
+
+  <section class="tarjeta-sec ver" id="pase" hidden>
+    <div class="tarjeta">
+      <p class="caps">Pase especial para</p>
+      <h2 id="pase-nombre">Nuestro invitado</h2>
+      <p class="pase-numero" id="pase-num"></p>
+      <p id="pase-texto"></p>
+    </div>
+  </section>
+
+  <section class="mensaje ver">
+    <img class="centro aleteo" src="img/mariposa-oro.webp" alt="">
+    <p>Hay momentos que se guardan para siempre en el corazón, y hoy quiero compartir contigo uno de los más especiales. Con mucha ilusión, te invito a celebrar mis quince años en una noche llena de alegría, música y magia.</p>
+    <p class="script">¡Te espero!</p>
+  </section>
+
+  <section class="fecha ver">
+    <h2>Guarda la fecha</h2>
+    <div class="fecha-bloque">
+      <span>Sábado</span>
+      <div><b>30</b><i>Enero</i></div>
+      <span>8:00 p. m.</span>
+    </div>
+    <p class="anio">2027</p>
+    <p class="caps">Faltan</p>
+    <div class="cuenta" id="cuenta" data-fecha="2027-01-30T20:00:00-05:00">
+      <div><b data-u="d">0</b><small>Días</small></div>
+      <div><b data-u="h">0</b><small>Horas</small></div>
+      <div><b data-u="m">0</b><small>Min</small></div>
+      <div><b data-u="s">0</b><small>Seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta-sec ver" id="ubicacion">
+    <div class="tarjeta">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+      <h2>Ubicación del evento</h2>
+      <p class="destacado">Hotel Plaza Paitilla Inn</p>
+      <p>Salón Pedro Miguel<br>Paitilla, Ciudad de Panamá</p>
+      <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Plaza+Paitilla+Inn+Panam%C3%A1" target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
+  </section>
+
+  <figure class="foto-jardin ver">
+    <img src="fotos/jardin.jpg" alt="Liz Marie sentada en el jardín entre flores y mariposas" loading="lazy" width="1300" height="867">
+  </figure>
+
+  <section class="tarjeta-sec ver">
+    <div class="tarjeta">
+      <h2>Dress code</h2>
+      <img class="pareja" src="img/vestimenta.webp" alt="Silueta de traje y vestido largo" loading="lazy">
+      <p class="grande">Formal</p>
+      <p>Ponte tus mejores galas para acompañarme en esta noche.</p>
+    </div>
+  </section>
+
+  <section class="tarjeta-sec ver">
+    <div class="tarjeta">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6.5l9 7 9-7"/></svg>
+      <h2>Lluvia de sobres</h2>
+      <p>Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá lluvia de sobres.</p>
+    </div>
+  </section>
+
+  <section class="tarjeta-sec ver" id="galeria">
+    <div class="tarjeta">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <h2>Mi galería</h2>
+      <p>Me encantaría ver mis XV a través de tus ojos. ¡Sube tus mejores fotos!</p>
+      <a class="boton" id="btnDrive" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>
+        Subir mis fotos
+      </a>
+      <a class="qr" id="qrDrive" target="_blank" rel="noopener" hidden><img src="" alt="Código QR para subir tus fotos"><span>Escanea el código</span></a>
+      <p class="pronto" id="drivePronto">Muy pronto podrás subirlas aquí.</p>
+    </div>
+  </section>
+
+  <section class="tarjeta-sec ver" id="playlist">
+    <div class="tarjeta">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <h2>Mi playlist</h2>
+      <p>¿Qué canción no puede faltar en mi noche?</p>
+      <form id="form-cancion" novalidate>
+        <label for="cancion">Canción y artista</label>
+        <input id="cancion" type="text" maxlength="150">
+        <p class="error" id="cancion-error" role="alert" hidden>Escribe la canción que quieres escuchar.</p>
+        <button class="boton" type="submit">Sugerir canción</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="tarjeta-sec ver" id="mensaje-quince">
+    <div class="tarjeta">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>
+      <h2>Mensaje para la quinceañera</h2>
+      <p>Déjame tus buenos deseos, los guardaré con mucho cariño.</p>
+      <form id="form-mensaje" novalidate>
+        <label for="de">Tu nombre</label>
+        <input id="de" type="text" maxlength="100" autocomplete="name">
+        <label for="texto">Tu mensaje</label>
+        <textarea id="texto" rows="4" maxlength="500"></textarea>
+        <p class="error" id="mensaje-error" role="alert" hidden>Escribe tu nombre y tu mensaje.</p>
+        <button class="boton" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="tarjeta-sec ver" id="confirmar">
+    <div class="tarjeta">
+      <h2>Confirma tu asistencia</h2>
+      <form id="rsvp" novalidate>
+        <label for="nombre">Nombre y apellido</label>
+        <input id="nombre" type="text" maxlength="100" autocomplete="name">
+        <label for="puestos">Cantidad de puestos</label>
+        <input id="puestos" type="number" min="1" max="10" value="1" inputmode="numeric">
+        <p id="error" role="alert" hidden></p>
+        <button class="boton" type="submit">Confirmar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="ver">
+    <img class="centro aleteo" src="img/mariposa-2.webp" alt="">
+    <p class="script">Gracias por ser parte de mi historia</p>
+    <p class="firma">Liz Marie</p>
+  </footer>
+</main>
+
+<button id="boton-musica" type="button" aria-label="Pausar o reproducir la música" hidden>♪</button>
+<audio id="musica" src="media/musica.mp3" loop preload="metadata"></audio>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=8"></script>
+</body>
+</html>
