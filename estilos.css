@@ -143,3 +143,24 @@ h2, .apellidos, .grande, .firma { font-family: var(--f-serif); font-weight: 700;
 /* Pase personal del enlace (?n=&p=) */
 #pase[hidden] { display: none; }
 .pase-numero { font-family: var(--f-serif); font-size: 54px; font-weight: 700; line-height: 1; margin: 4px 0; }
+
+/* Rosa pastel: conserva el bosque, las flores y la animación del sobre original. */
+:root { --noche: #f9dce8; }
+.capa { filter: hue-rotate(155deg) saturate(.82); }
+#sobre { background: #f5d4e2; }
+.intro-marco video { filter: hue-rotate(135deg) saturate(.82) brightness(1.13); }
+.apellidos {
+  font-family: var(--f-script);
+  font-weight: 400;
+  font-size: clamp(35px, 10vw, 50px);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.2;
+  color: var(--brillo);
+}
+.intro-nombre .apellidos { font-size: clamp(33px, 9.5vw, 47px); }
+.color-reservado { margin-top: 14px; font-weight: 600; color: var(--brillo); }
+.padres { padding-top: 16px; padding-bottom: 32px; }
+.padres h2 { font-size: 27px; margin-bottom: 16px; }
+.nombres-padres { font-family: var(--f-script); font-size: clamp(35px, 11vw, 52px); color: var(--brillo); font-weight: 400; line-height: 1.2; }
+.nombres-padres span { font-family: var(--f-serif); font-size: 23px; line-height: 1; }
