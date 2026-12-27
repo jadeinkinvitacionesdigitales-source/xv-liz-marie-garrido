@@ -164,3 +164,6 @@ h2, .apellidos, .grande, .firma { font-family: var(--f-serif); font-weight: 700;
 .padres h2 { font-size: 27px; margin-bottom: 16px; }
 .nombres-padres { font-family: var(--f-script); font-size: clamp(35px, 11vw, 52px); color: var(--brillo); font-weight: 400; line-height: 1.2; }
 .nombres-padres span { font-family: var(--f-serif); font-size: 23px; line-height: 1; }
+
+/* Frase de despedida antes del agradecimiento. */
+.despedida { font-family: var(--f-serif); font-size: 20px; font-weight: 700; line-height: 1.5; max-width: 350px; margin: 0 auto 18px; }
