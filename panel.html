@@ -131,6 +131,12 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
     <div class="lista" id="listaRsvp"></div>
   </section>
 
+  <!-- MENSAJES -->
+  <section class="card" id="cardMens" hidden>
+    <h2>Mensajes <span class="det" id="cuentaMens" style="font-size:15px;letter-spacing:0"></span></h2>
+    <div class="lista" id="listaMens"></div>
+  </section>
+
   <!-- CANCIONES -->
   <section class="card" id="cardCanc" hidden>
     <h2>Canciones sugeridas <button class="btn mini sec" id="copiarCanc">Copiar lista</button></h2>
@@ -205,10 +211,10 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
   });
 
   // ---------- respuestas ----------
-  var datos={rsvps:[],canciones:[]}, filtro="si";
+  var datos={rsvps:[],canciones:[],mensajes:[]}, filtro="si";
   const fecha = iso => { const d=new Date(iso); return isNaN(d)?"":d.toLocaleDateString("es",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"}); };
 
-  function sinConexion(html){ q("#sinConexion").innerHTML=html; q("#sinConexion").hidden=false; q("#conDatos").hidden=true; q("#cardRsvp").hidden=true; q("#cardCanc").hidden=true; }
+  function sinConexion(html){ q("#sinConexion").innerHTML=html; q("#sinConexion").hidden=false; q("#conDatos").hidden=true; q("#cardRsvp").hidden=true; q("#cardCanc").hidden=true; q("#cardMens").hidden=true; }
 
   async function cargar(){
     if(!SCRIPT){
@@ -226,7 +232,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
       const u=new URL(SCRIPT); u.searchParams.set("action","list"); u.searchParams.set("key",clave); u.searchParams.set("t",Date.now());
       const j=await (await fetch(u.href)).json();
       if(!j.ok){ if(j.error==="clave"){ localStorage.removeItem("panelClaveLizMarie"); return sinConexion("La clave no es correcta. Toca «Actualizar» para escribirla de nuevo."); } throw new Error(j.error); }
-      datos={rsvps:j.rsvps||[],canciones:j.canciones||[]};
+      datos={rsvps:j.rsvps||[],canciones:j.canciones||[],mensajes:j.mensajes||[]};
       pintar(); q("#estado").textContent="Actualizado "+new Date().toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"});
     }catch(e){ sinConexion("No se pudieron cargar las respuestas. Revisa tu conexión y toca «Actualizar»."); }
   }
@@ -235,7 +241,10 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
     const R=datos.rsvps, si=R.filter(r=>r.asiste==="si"), no=R.filter(r=>r.asiste!=="si");
     q("#rPersonas").textContent=si.reduce((a,r)=>a+(Number(r.personas)||0),0);
     q("#rSi").textContent=si.length; q("#rNo").textContent=no.length; q("#rCanc").textContent=datos.canciones.length;
-    q("#cardRsvp").hidden=false; q("#cardCanc").hidden=false; pintarEnv();
+    q("#cardRsvp").hidden=false; q("#cardCanc").hidden=false; q("#cardMens").hidden=false; pintarEnv();
+    const Mn=[...datos.mensajes].sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
+    q("#cuentaMens").textContent=Mn.length||"";
+    q("#listaMens").innerHTML = Mn.length ? Mn.map(m=>'<div class="item cancion"><div><div class="nom">'+esc(m.nombre)+'</div><div class="msg">“'+esc(m.mensaje)+'”</div><div class="det">'+fecha(m.fecha)+'</div></div><div class="der">'+btnBorrar("mensaje",m.fecha,m.mensaje)+'</div></div>').join("") : '<p class="vacio">Todavía no hay mensajes.</p>';
     const b=q("#buscar").value.trim().toLowerCase();
     const lista=(filtro==="si"?si:filtro==="no"?no:R).filter(r=>!b||String(r.nombre).toLowerCase().includes(b))
       .sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
@@ -251,7 +260,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
   document.addEventListener("click",async e=>{
     const b=e.target.closest(".borrar"); if(!b||b.closest("#listaEnv")) return;
     const d=b.dataset;
-    if(!confirm((d.tipo==="cancion"?"¿Borrar la canción «":"¿Borrar la respuesta de «")+d.texto+"»?\nSe borra también de la hoja de Google y no se puede deshacer.")) return;
+    if(!confirm((d.tipo==="cancion"?"¿Borrar la canción «":d.tipo==="mensaje"?"¿Borrar el mensaje «":"¿Borrar la respuesta de «")+d.texto+"»?\nSe borra también de la hoja de Google y no se puede deshacer.")) return;
     b.disabled=true; b.textContent="Borrando…";
     try{
       const r=await fetch(SCRIPT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},

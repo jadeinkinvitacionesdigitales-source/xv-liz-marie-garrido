@@ -157,24 +157,29 @@
 
   // ---------- Confirmación ----------
   var form = $('rsvp');
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'va') $('caja-puestos').hidden = e.target.value === 'no';
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nombre = $('nombre').value.trim(), puestos = Number($('puestos').value);
+    var marcada = form.querySelector('input[name=va]:checked'), va = marcada && marcada.value === 'si';
     var falla = !nombre ? 'Escribe tu nombre y apellido.'
-      : !(Number.isInteger(puestos) && puestos >= 1 && puestos <= tope) ? 'La cantidad de puestos va de 1 a ' + tope + '.' : '';
+      : !marcada ? 'Marca si podrás asistir o no.'
+      : va && !(Number.isInteger(puestos) && puestos >= 1 && puestos <= tope) ? 'La cantidad de puestos va de 1 a ' + tope + '.' : '';
     $('error').textContent = falla;
     $('error').hidden = !falla;
     if (falla) return;
     if (SCRIPT) {
       var b = form.querySelector('button');
       b.disabled = true; avisar($('error'), 'Enviando…');
-      guardar({ action: 'rsvp', nombre: nombre, asiste: 'si', personas: puestos, puestos: pases || '', invitado: invitado })
-        .then(function () { avisar($('error'), '¡Gracias, ' + nombre + '! Tu asistencia quedó confirmada.'); })
+      guardar({ action: 'rsvp', nombre: nombre, asiste: va ? 'si' : 'no', personas: va ? puestos : 0, puestos: pases || '', invitado: invitado })
+        .then(function () { avisar($('error'), va ? '¡Gracias, ' + nombre + '! Tu asistencia quedó confirmada.' : 'Gracias por avisarnos, ' + nombre + '. ¡Te extrañaremos!'); })
         .catch(function () { avisar($('error'), 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'); })
         .then(function () { b.disabled = false; });
       return;
     }
-    var texto = 'Hola, confirmo mi asistencia a los XV de Liz Marie (30 de enero de 2027).\nNombre: ' + nombre + '\nPuestos: ' + puestos;
+    var texto = (va ? 'Hola, confirmo mi asistencia' : 'Hola, no podré asistir') + ' a los XV de Liz Marie (30 de enero de 2027).\nNombre: ' + nombre + (va ? '\nPuestos: ' + puestos : '');
     window.open('https://wa.me/' + TELEFONO + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 
@@ -196,8 +201,22 @@
   $('form-mensaje').addEventListener('submit', function (e) {
     e.preventDefault();
     var de = $('de').value.trim(), texto = $('texto').value.trim();
+    $('mensaje-error').textContent = 'Escribe tu nombre y tu mensaje.';
     $('mensaje-error').hidden = !!(de && texto);
-    if (de && texto) enviar('💌 Mensaje para la quinceañera Liz Marie\nDe: ' + de + '\n' + texto);
+    if (!(de && texto)) return;
+    var porWhatsApp = function () { enviar('💌 Mensaje para la quinceañera Liz Marie\nDe: ' + de + '\n' + texto); };
+    if (!SCRIPT) return porWhatsApp();
+    var b = e.target.querySelector('button');
+    b.disabled = true; avisar($('mensaje-error'), 'Enviando…');
+    guardar({ action: 'mensaje', nombre: de, mensaje: texto })
+      .then(function () { avisar($('mensaje-error'), '¡Gracias, ' + de + '! Tu mensaje quedó guardado.'); $('texto').value = ''; })
+      .catch(function () {
+        avisar($('mensaje-error'), 'No se pudo guardar. ');
+        var enlace = document.createElement('button');
+        enlace.type = 'button'; enlace.className = 'boton'; enlace.textContent = 'Enviar por WhatsApp'; enlace.onclick = porWhatsApp;
+        $('mensaje-error').appendChild(enlace);
+      })
+      .then(function () { b.disabled = false; });
   });
 
   // ---------- Galería de fotos (Drive) ----------
