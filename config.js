@@ -5,6 +5,6 @@ window.INVITACION = {
   fechaTexto: "Sábado 30 de enero de 2027",
   hora: "8:00 p. m.",
   // URL /exec del Apps Script (hoja de Google). Vacía: todo llega por WhatsApp.
-  scriptUrl: "https://script.google.com/macros/s/AKfycbwlS1yT83Qk2owfYjDoQDfiRjuJqN6ZVu5GEE3Iso7ZxTqy1-p0bjrWc5ACF4NTklQiRw/exec",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxCVVO7ZvqItIaEgmw7TUwjGrYXQ8nIOpu85nrJ3ker8nVolPSxIG6L8l0MqcRcRpEebg/exec",
   drive: "https://drive.google.com/drive/folders/13cviHTrDSYpyYBncyehBhtFHwn6Do65u?usp=sharing"
 };
