@@ -135,7 +135,13 @@
   var C = window.INVITACION || {};
   var SCRIPT = String(C.scriptUrl || '').trim();
   var ps = new URLSearchParams(location.search);
-  var invitado = (ps.get('n') || '').trim().slice(0, 100);
+  // Un nombre escrito TODO EN MAYÚSCULAS (o todo en minúsculas) se muestra con mayúscula solo al inicio de cada palabra
+  function nombreBonito(t) {
+    if (t !== t.toUpperCase() && t !== t.toLowerCase()) return t;
+    return t.toLowerCase().replace(/(^|[\s\-(\/.&])(\p{L})/gu, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/ (De|Del|Y|E)(?= )/g, function (m) { return m.toLowerCase(); });
+  }
+  var invitado = nombreBonito((ps.get('n') || '').trim().slice(0, 100));
   var pases = Math.min(20, Math.max(0, parseInt(ps.get('p'), 10) || 0));
   var tope = pases || 10;
   if (invitado || pases) {

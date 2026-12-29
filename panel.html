@@ -161,7 +161,13 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
   let n = 2;
   const rap = q("#rapidos");
   for(let i=1;i<=6;i++){ const b=document.createElement("button"); b.textContent=i; b.onclick=()=>poner(i); rap.appendChild(b); }
-  const nomInv = () => q("#invNombre").value.trim().replace(/\s+/g," ");
+  // Un nombre escrito TODO EN MAYÚSCULAS (o todo en minúsculas) se muestra con mayúscula solo al inicio de cada palabra
+  function nombreBonito(t) {
+    if (t !== t.toUpperCase() && t !== t.toLowerCase()) return t;
+    return t.toLowerCase().replace(/(^|[\s\-(\/.&])(\p{L})/gu, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/ (De|Del|Y|E)(?= )/g, function (m) { return m.toLowerCase(); });
+  }
+  const nomInv = () => nombreBonito(q("#invNombre").value.trim().replace(/\s+/g," "));
   function enlace(){ const nm=nomInv(); return BASE+"?"+(nm?"n="+encodeURIComponent(nm)+"&":"")+"p="+n; }
   function poner(v){
     n=Math.max(1,Math.min(20,v));
@@ -199,7 +205,7 @@ header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:44px;col
     q("#listaEnv").innerHTML = L.length ? L.map((x,i)=>{
       const r=respuestaDe(x.nombre), ok=r&&r.asiste==="si", no=r&&r.asiste!=="si";
       const est= ok?'<span class="estadoInv" style="color:var(--verde)">✔ Confirmó '+esc(r.personas)+'</span>' : no?'<span class="estadoInv" style="color:var(--rojo)">✖ No asistirá</span>' : '<span class="estadoInv" style="color:#4c6a73">⏳ Pendiente</span>';
-      return '<div class="item'+(ok?" ok":no?" no":"")+'"><div><div class="nom">'+esc(x.nombre)+'</div><div class="det">'+esc(x.p)+(Number(x.p)===1?" puesto":" puestos")+' · '+fecha(x.fecha)+'</div></div><div class="der">'+est+
+      return '<div class="item'+(ok?" ok":no?" no":"")+'"><div><div class="nom">'+esc(nombreBonito(x.nombre))+'</div><div class="det">'+esc(x.p)+(Number(x.p)===1?" puesto":" puestos")+' · '+fecha(x.fecha)+'</div></div><div class="der">'+est+
         '<span><button class="borrar reenviar" data-i="'+i+'">↗ Reenviar</button> <button class="borrar quitarEnv" data-i="'+i+'">✕</button></span></div></div>';
     }).join("") : '<p class="vacio">Escribe un nombre y toca Copiar o WhatsApp para que aparezca aquí.</p>';
   }
